@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accelerator Presentation</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [
+                    ["$", "$"],
+                    ["\\(", "\\)"],
+                ],
+            },
+            svg: { fontCache: "global" },
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+
+<body data-theme="light">
+    <div id="clickbox">
+        <topmenu id="URMenu">⚙️</topmenu>
+        <header id="menuOptions">
+            <button id="toggleTheme">🌙</button>
+            <button id="resetAll">🔄</button>
+        </header>
+    </div>
+    <footerinfo>
+        <span>V. D. de Souza</span>
+        <span>•</span>
+        <span>Review of Orbit Response to Quadrupole Strenght Variation</span>
+        <span>•</span>
+        <span>December 1, 2025</span>
+    </footerinfo>
+    <slidenumber id="slidenumber"></slidenumber>
+    <contentsinfo id="contentsInfo"></contentsinfo>
+    <section>
+        <h1 style="width: 100%; text-align: center">
+            Review of Orbit Response to<br />Quadrupole Strenght Variation
+        </h1>
+        <h3>Vitor Davi de Souza</h3>
+        <p><em>November 3, 2025</em></p>
+    </section>
+
+    <section>
+        <h2>Contents</h2>
+        <ul>
+            <li>Theoretical Review</li>
+            <li>Particle Tracking and Trackcpp</li>
+            <li>Path Length</li>
+            <li>Results</li>
+            <li>Conclusion</li>
+            <li>Bibliography</li>
+        </ul>
+    </section>
+
+    <section>
+        <div class="subslides">
+
+            <div class="subslide">
+                <h2>Derivation</h2>
+            </div>
+
+            <div class="subslide">
+
+                <h3>Quadrupole Transfer Map</h3>
+
+                <div class="animation">
+                    <div class="anim-step"></div>
+                    <div class="anim-step">
+                        <p>Quadrupole Thin Lens:</p>
+                        $\ M_K = \begin{pmatrix}1 & 0 \\ -K L & 1\end{pmatrix}$
+                    </div>
+                </div>
+
+                <div class="animation">
+                    <div class="anim-step">
+                        <p>Effect on the beam:</p>
+                        $\ \mathbf{r}_\text{after} = M_K
+                        \cdot\mathbf{r}_\text{before}$
+                    </div>
+                </div>
+
+                <div class="animation">
+                    <div class="anim-step">
+                        <p>What if the beam passes through the quadrupole by an offset $\mathbf{x}_q$?</p>
+                        $\mathbf{r}_\text{after} = M_K \cdot ( \mathbf{r}_\text{before} -
+                        \mathbf{x}_q) + \mathbf{x}_q$
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="subslide">
+                <h3>Orbit after 1 turn</h3>
+
+                <div class="animation">
+                    <div class="anim-step"></div>
+                    <div class="anim-step">
+                        <p>Let $M$ be the 1-turn matrix, so:</p>
+                        $M = \hat{M}\cdot M_K$
+                    </div>
+                </div>
+
+                <div class="animation">
+                    <div class="anim-step">
+                        <p>This way,</p>
+                        $\mathbf{r}_\text{after} = M_K \cdot ( \mathbf{r}_\text{before} - \mathbf{x}_q) + \mathbf{x}_q $
+                    </div>
+
+                    <div class="anim-step">
+                        <p>This way,</p>
+                        $\mathbf{r}_\text{after} = \hat{M} \left[ M_K \cdot ( \mathbf{r}_\text{before} - \mathbf{x}_q )
+                        +
+                        \mathbf{x}_q \right] $
+                    </div>
+
+                    <div class="anim-step">
+                        <p>This way,</p>
+                        $\mathbf{r}_\text{after} = \hat{M} \left[ M_K \cdot ( \mathbf{r}_\text{before} - \mathbf{x}_q )
+                        +
+                        \mathbf{x}_q \right] + \mathbf{\theta}$
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="subslide">
+
+                <h3>Closed Orbit</h3>
+
+                <div class="animation">
+                    <div class="anim-step"></div>
+                    <div class="anim-step">
+                        <p>We now that the closed orbit satisfies:</p>
+                        $\mathbf{r}_\text{co} = M\cdot\mathbf{r}_\text{co}$
+                    </div>
+                </div>
+
+                <div class="animation">
+                    <div class="anim-step">
+                        <p>Which on our map becomes:</p>
+                        $\mathbf{r}_\text{co} = \hat{M} \left[ M_K \cdot ( \mathbf{r}_\text{co} - \mathbf{x}_q ) +
+                        \mathbf{x}_q \right] + \mathbf{\theta}$
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="subslide">
+                <h3>Closed Orbit Response to Quadrupole Strength Variation</h3>
+                <div class="animation">
+                    <div class="anim-step">
+                        <p>What about changing the </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="subslides">
+            <div class="subslide">
+                <h2>Conclusion</h2>
+                <p>Work in progress...</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollToPlugin.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

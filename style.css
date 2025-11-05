@@ -1,0 +1,174 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #111111;
+}
+
+[data-theme="light"] {
+    background: #f7f7f7;
+    color: #111;
+}
+
+[data-theme="dark"] {
+    background: #111;
+    color: #f7f7f7;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Georgia", serif;
+    transition: background-color 0.5s, color 0.5s;
+}
+
+footerinfo {
+    position: fixed;
+    bottom: 10px;
+    left: 0%;
+    margin-left: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+    font-family: inherit;
+}
+
+footerinfo span {
+    margin-right: 0.5em;
+}
+
+contentsinfo {
+    position: fixed;
+    top: 10px;
+    left: 0%;
+    margin-left: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+    font-family: inherit;
+    visibility: hidden;
+    z-index: 1000;
+}
+
+contentsinfo span {
+    cursor: pointer;
+    margin-right: 0.5em;
+}
+
+contentsinfo span.active {
+    font-weight: bold;
+}
+
+contentsinfo span.option:hover {
+    color: red;
+}
+
+slidenumber {
+    position: fixed;
+    bottom: 10px;
+    right: 0;
+    margin-right: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+    font-family: Cambria;
+    z-index: 1000;
+}
+
+slidenumber:hover {
+    cursor: default;
+}
+
+topmenu {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+    visibility: visible;
+    cursor: pointer;
+}
+
+header {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    backdrop-filter: blur(5px);
+    visibility: hidden;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+}
+
+button:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-size: 1.5rem
+}
+
+.subslides {
+    display: flex;
+    transition: transform 1s ease;
+    width: 100%;
+}
+
+.subslide {
+    flex: 0 0 100%;
+    text-align: center;
+    opacity: 1;
+}
+
+.subslide h3 {
+    margin-bottom: 2em;
+}
+
+.animation {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    min-height: 4em;
+    margin-bottom: 2em;
+}
+
+.anim-step {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.3s ease, transform 0.4s ease;
+    pointer-events: none;
+    width: 90%;
+}
